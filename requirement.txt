@@ -6,8 +6,9 @@ langchain-openai==1.2.1
 langchain-tavily==0.2.18
 python-dotenv==1.2.2
 rich==15.0.0
-tavily-python==1.1.0
+tavily-python>=0.3.3
 requests==2.34.2
+
 pydantic==2.13.4
 openai==2.37.0
 streamlit==1.32.0
