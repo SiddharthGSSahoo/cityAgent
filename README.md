@@ -60,8 +60,8 @@ Follow these steps to set up the project locally:
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/your-username/your-repo-name.git
-cd your-repo-name
+git clone https://github.com/SiddharthGSSahoo/cityAgent.git
+cd cityAgent
 ```
 
 ### 2. Create and Activate a Virtual Environment
@@ -92,32 +92,6 @@ pip install -r requirements.txt
    * `TAVILY_API_KEY`: Retrieve from [Tavily AI](https://tavily.com/)
    * `OPENWEATHER_API_KEY`: Retrieve from [OpenWeatherMap](https://openweathermap.org/)
    * *(Optional)* keys for Groq, OpenAI, Google, HuggingFace if you decide to swap models.
-
-> [!WARNING]
-> **Security First:** The `.env` file contains your private API keys. It is listed in `.gitignore` and **must never** be pushed to GitHub. Keep your secrets safe!
-
----
-
-## 🚀 Usage
-
-You can run any of the core showcases using Python. Make sure your virtual environment is active:
-
-* **To run the LCEL / Runnables pipeline:**
-  ```bash
-  python sequenceRunnables.py
-  ```
-* **To run the Custom Tool Binding showcase:**
-  ```bash
-  python toolCalling.py
-  ```
-* **To run the News Summarizer pipeline:**
-  ```bash
-  python newSummerizer.py
-  ```
-* **To run the City Agent with Human-in-the-Loop middleware:**
-  ```bash
-  python cityAgent.py
-  ```
 
 ---
 
@@ -154,24 +128,32 @@ It includes:
 
 ---
 
-## 🎓 What I Learnt (As a Beginner's Journey) 💡
 
-Starting out with Generative AI and LLMs, it’s easy to get overwhelmed by complex frameworks. Building this project was a huge eye-opener! Here are the core concepts I mastered along the way:
+# 🎓 What I Learned from Building with Generative AI & LLMs
 
-### 1. The Magic of LangChain Runnables & LCEL 🔗
-Before this, I was writing nested, messy code to format prompts, send them to the model, and parse the outputs. 
-*   **What I Learnt:** The **LangChain Expression Language (LCEL)** changed everything. Using the pipe operator (`|`), I could chain Prompts, Models, and Output Parsers into a clean, readable pipeline: `Prompt | Model | Parser`. It behaves like a seamless data highway!
-*   **Parallel Power:** I discovered how `RunnableParallel` can execute multiple independent tasks at once. For example, in the Explainer script, I can fetch both a short summary and a detailed explanation in a single parallel call, saving a ton of waiting time.
+## 1. LangChain Runnables & LCEL 🔗
+- Learned to build clean AI pipelines using:
+  ```python
+  Prompt | Model | Parser
+* Used `RunnableParallel` to run multiple tasks simultaneously, improving speed and efficiency.
 
-### 2. Teaching Models to Use Tools 🧰
-I always wondered how AIs could do things they weren't originally trained on (like checking current weather or counting words in a text).
-*   **What I Learnt:** By using the `@tool` decorator, I wrote standard Python functions and "bound" them to the model using `model.bind_tools()`. The LLM dynamically decides *when* it needs to run my custom code, extracts the arguments itself, and requests tool execution. 
+## 2. Teaching Models to Use Tools 🧰
 
-### 3. The Power of "Human-in-the-Loop" (HITL) 🛑
-Letting an AI agent call APIs automatically can be dangerous or expensive (imagine an AI calling an API 1,000 times in an infinite loop!).
-*   **What I Learnt:** I built a **Human-in-the-Loop** middleware. By intercepting tool requests using `@wrap_tool_call`, the agent is forced to pause and wait for a terminal confirmation (`yes`/`no`) from me before running the code. It taught me that keeping humans in control is critical for safety and cost management in AI.
+* Created custom Python tools using `@tool`.
+* Bound tools to the model with `model.bind_tools()`.
+* Learned how LLMs can automatically decide when to call external functions.
 
-### 4. API & Secret Key Safety 🛡️
-When using APIs like OpenAI, Mistral, and OpenWeather, it is incredibly easy to accidentally leak credentials.
-*   **What I Learnt:** I learned the industry-standard way to secure my project: keeping all API keys in a local `.env` file, creating a template `.env.example` for others, and absolutely locking down Git using `.gitignore` so that my private keys are never exposed on GitHub.
+## 3. Human-in-the-Loop (HITL) Safety 🛑
+
+* Built a middleware using `@wrap_tool_call` to pause tool execution for human approval.
+* Understood the importance of safety, control, and cost management in AI systems.
+
+## 4. API & Secret Key Security 🛡️
+
+* Learned secure API key management using:
+
+  * `.env`
+  * `.env.example`
+  * `.gitignore`
+* Prevented accidental exposure of private credentials on GitHub.
 
