@@ -1,0 +1,24 @@
+# Git Ignore File for LangChain Runnables Project
+
+# Environment variables (MUST NEVER BE PUSHED TO GITHUB!)
+.env
+
+# Python Virtual Environment
+.venv/
+venv/
+ENV/
+
+# Python Cache and Compiled Files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Local metadata / IDE settings
+.antigravitycli/
+.vscode/
+.idea/
+
+# Generated local news files / output logs
+*_NEWS.json
