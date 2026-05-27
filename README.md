@@ -121,6 +121,28 @@ You can run any of the core showcases using Python. Make sure your virtual envir
 
 ---
 
+## 🖥️ Interactive Web Dashboard (Streamlit Frontend)
+
+We have built a premium, modern **Streamlit Web Application** (`app.py`) that brings these terminal-based workflows to life as an interactive browser experience! 
+
+It includes:
+1.  **Overview Page**: Live API credentials verification status and directory layout.
+2.  **LCEL & Runnables Tab**: Run short vs. detailed explainers in parallel or write code generation prompts that trigger live sequential code explanation cards.
+3.  **Custom Tool Calling Tab**: Witness a message-history visualizer that shows the behind-the-scenes message passing between Human, LLM, and Custom Tools.
+4.  **News Summarizer Tab**: Enter any query to perform a live web search via Tavily and see LLM-summarized bullet points in real-time.
+5.  **Interactive City Agent Tab (Visual HITL)**: Run a live weather + news agent that visually prompts you with **🟢 Approve** and **🔴 Deny** buttons whenever the AI decides it wants to make an API call, demonstrating the exact "Human-in-the-Loop" middleware.
+
+### To Run the Streamlit Dashboard:
+1. Ensure your virtual environment is active.
+2. Run the Streamlit server:
+   ```bash
+   streamlit run app.py
+   ```
+3. A browser tab will open automatically at `http://localhost:8501`.
+
+
+---
+
 ## 🛠️ Technologies Used
 
 * **Orchestration:** [LangChain](https://github.com/langchain-ai/langchain) & `langchain-core`
@@ -129,3 +151,27 @@ You can run any of the core showcases using Python. Make sure your virtual envir
 * **Weather Integration:** [OpenWeatherMap API](https://openweathermap.org/api)
 * **Terminal UI:** [Rich](https://github.com/Textualize/rich) (for colorized and beautiful console logging)
 * **Configuration:** `python-dotenv`
+
+---
+
+## 🎓 What I Learnt (As a Beginner's Journey) 💡
+
+Starting out with Generative AI and LLMs, it’s easy to get overwhelmed by complex frameworks. Building this project was a huge eye-opener! Here are the core concepts I mastered along the way:
+
+### 1. The Magic of LangChain Runnables & LCEL 🔗
+Before this, I was writing nested, messy code to format prompts, send them to the model, and parse the outputs. 
+*   **What I Learnt:** The **LangChain Expression Language (LCEL)** changed everything. Using the pipe operator (`|`), I could chain Prompts, Models, and Output Parsers into a clean, readable pipeline: `Prompt | Model | Parser`. It behaves like a seamless data highway!
+*   **Parallel Power:** I discovered how `RunnableParallel` can execute multiple independent tasks at once. For example, in the Explainer script, I can fetch both a short summary and a detailed explanation in a single parallel call, saving a ton of waiting time.
+
+### 2. Teaching Models to Use Tools 🧰
+I always wondered how AIs could do things they weren't originally trained on (like checking current weather or counting words in a text).
+*   **What I Learnt:** By using the `@tool` decorator, I wrote standard Python functions and "bound" them to the model using `model.bind_tools()`. The LLM dynamically decides *when* it needs to run my custom code, extracts the arguments itself, and requests tool execution. 
+
+### 3. The Power of "Human-in-the-Loop" (HITL) 🛑
+Letting an AI agent call APIs automatically can be dangerous or expensive (imagine an AI calling an API 1,000 times in an infinite loop!).
+*   **What I Learnt:** I built a **Human-in-the-Loop** middleware. By intercepting tool requests using `@wrap_tool_call`, the agent is forced to pause and wait for a terminal confirmation (`yes`/`no`) from me before running the code. It taught me that keeping humans in control is critical for safety and cost management in AI.
+
+### 4. API & Secret Key Safety 🛡️
+When using APIs like OpenAI, Mistral, and OpenWeather, it is incredibly easy to accidentally leak credentials.
+*   **What I Learnt:** I learned the industry-standard way to secure my project: keeping all API keys in a local `.env` file, creating a template `.env.example` for others, and absolutely locking down Git using `.gitignore` so that my private keys are never exposed on GitHub.
+
